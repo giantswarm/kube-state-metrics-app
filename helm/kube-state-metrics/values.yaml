@@ -52,7 +52,10 @@ kube-state-metrics:
         proxyUrl: ""
         ## Whether to enable HTTP2 for servicemonitor
         enableHttp2: false
-        honorLabels: false
+        # Keep the labels of the exported object, such as namespace, pod and node. With false,
+        # Prometheus moves them to exported_* and uses the labels of the kube-state-metrics target.
+        # Metrics that do not export one of these labels get the value of that target in both cases.
+        honorLabels: true
         metricRelabelings:
         # GS addition to reduce cardinality
         # drop unused kube-state-metrics metrics with the highest cardinality as they increase Prometheus memory usage
@@ -93,6 +96,7 @@ kube-state-metrics:
 
       ## selfMonitor endpoint: the same labels as the kube-state-metrics endpoint.
       metrics:
+        honorLabels: true
         relabelings:
         - targetLabel: app
           replacement: kube-state-metrics
