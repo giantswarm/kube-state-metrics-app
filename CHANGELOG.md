@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Update the upstream kube-state-metrics chart from 9.0.1 to 9.2.0 (kube-state-metrics [v2.21.0](https://github.com/kubernetes/kube-state-metrics/releases/tag/v2.21.0)).
-- **Breaking:** `kube_pod_init_container_resource_requests` and `kube_pod_init_container_resource_limits` lose the `node` label of the pod (stored as `exported_node`). Join with `kube_pod_info` on `uid` and take its `exported_node` label to get it back.
+- **Breaking:** `kube_pod_init_container_resource_requests` and `kube_pod_init_container_resource_limits` no longer export the `node` of the pod (stored as `exported_node` in 0.1.0). Their `node` label is the node of kube-state-metrics. To get the node of the pod, join with `kube_pod_info` on `uid` and take its `node` label.
 - **Breaking:** kube-state-metrics validates flags and allowlists at startup and exits on invalid values. The defaults of this app are valid; check your own overrides.
 
 ### Fixed
