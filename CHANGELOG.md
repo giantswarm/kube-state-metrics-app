@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Update the upstream kube-state-metrics chart from 9.0.1 to 9.2.0 (kube-state-metrics [v2.21.0](https://github.com/kubernetes/kube-state-metrics/releases/tag/v2.21.0)).
+- **Breaking:** `kube_pod_init_container_resource_requests` and `kube_pod_init_container_resource_limits` lose the `node` label of the pod (stored as `exported_node`). Join with `kube_pod_info` on `uid` and take its `exported_node` label to get it back.
+- **Breaking:** kube-state-metrics validates flags and allowlists at startup and exits on invalid values. The defaults of this app are valid; check your own overrides.
+
+### Fixed
+
+- With custom resource state metrics enabled (off by default), changes to unrelated CRDs no longer make kube-state-metrics rebuild its stores. During a rebuild, scrapes returned HTTP 200 with missing or no metrics ([kubernetes/kube-state-metrics#3128](https://github.com/kubernetes/kube-state-metrics/issues/3128)).
+- Scrapes during a relist no longer return missing metrics ([kubernetes/kube-state-metrics#3144](https://github.com/kubernetes/kube-state-metrics/pull/3144)).
+
+### Security
+
+- kube-state-metrics v2.21.0 updates `golang.org/x/crypto` (CVE-2026-56854), `golang.org/x/net`, gRPC and OpenTelemetry.
+
 ## [0.1.0] - 2026-11-12
 
 ### Added
