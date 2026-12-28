@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** Set `honorLabels: true` on the ServiceMonitor, like the kube-state-metrics in `kube-prometheus-stack-app`. `namespace`, `pod`, `container`, `node`, `service` and `endpoint` now describe the exported object instead of the kube-state-metrics target.
+  - In your queries, replace the `exported_*` labels that Prometheus added with the plain names, for example `exported_namespace` with `namespace`. `exported_*` labels that a custom resource state config sets itself do not change.
+  - Check queries that already filter or group by the plain names: they used to match the kube-state-metrics target.
+  - Metrics that do not export one of these labels keep the value of the kube-state-metrics target. For example, `node` on `kube_pod_status_phase` is not the node of the pod; join with `kube_pod_info` to get it.
+
 ## [0.1.0] - 2026-11-12
 
 ### Added
